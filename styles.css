@@ -1,0 +1,322 @@
+/* 일사령 — Claude Code 한국어 가이드 landing page */
+/* color: 파랑 (사용자 선호) + 무채색 */
+
+:root {
+  --c-bg: #ffffff;
+  --c-bg-alt: #f7f9fc;
+  --c-text: #1a1f2e;
+  --c-text-sub: #5a6478;
+  --c-accent: #2563eb;
+  --c-accent-dark: #1e40af;
+  --c-border: #e5e8ef;
+  --c-quote-bg: #eff4fd;
+  --max-w: 900px;
+  --narrow-w: 720px;
+  --gap: 24px;
+  --radius: 8px;
+  --font-ko: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-mono: 'JetBrains Mono', 'D2Coding', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-ko);
+  color: var(--c-text);
+  background: var(--c-bg);
+  line-height: 1.7;
+  font-size: 17px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.container.narrow {
+  max-width: var(--narrow-w);
+}
+
+/* ---- header ---- */
+.site-header {
+  border-bottom: 1px solid var(--c-border);
+  background: var(--c-bg);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+}
+.site-header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 56px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+.status {
+  font-size: 13px;
+  color: var(--c-text-sub);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- hero ---- */
+.hero {
+  padding: 96px 0 80px;
+  background: linear-gradient(180deg, var(--c-bg-alt) 0%, var(--c-bg) 100%);
+  text-align: center;
+}
+.hero h1 {
+  font-size: clamp(28px, 5vw, 48px);
+  line-height: 1.25;
+  margin: 0 0 24px;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+.hero h1 .accent {
+  color: var(--c-accent);
+}
+.hero .lead {
+  font-size: clamp(16px, 2.5vw, 19px);
+  color: var(--c-text-sub);
+  margin: 0 auto 36px;
+  max-width: 600px;
+}
+.hero .meta {
+  font-size: 13px;
+  color: var(--c-text-sub);
+  margin-top: 20px;
+}
+
+/* ---- cta ---- */
+.cta-group {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.15s ease;
+  border: 1.5px solid transparent;
+}
+.btn-primary {
+  background: var(--c-accent);
+  color: white;
+  border-color: var(--c-accent);
+}
+.btn-primary:hover {
+  background: var(--c-accent-dark);
+  border-color: var(--c-accent-dark);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--c-text);
+  border-color: var(--c-border);
+}
+.btn-ghost:hover {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+.btn-large {
+  padding: 16px 32px;
+  font-size: 17px;
+}
+
+/* ---- sections ---- */
+section {
+  padding: 64px 0;
+}
+section h2 {
+  font-size: clamp(22px, 3.5vw, 30px);
+  margin: 0 0 24px;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+section p { margin: 0 0 16px; }
+
+.pain blockquote {
+  margin: 28px 0;
+  padding: 20px 28px;
+  background: var(--c-quote-bg);
+  border-left: 4px solid var(--c-accent);
+  border-radius: 6px;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+.solution .emphasis {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--c-accent-dark);
+  padding: 12px 0;
+}
+.solution .modes {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+}
+.solution .modes li {
+  padding: 14px 20px;
+  background: var(--c-bg-alt);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+}
+.solution .modes li strong {
+  color: var(--c-accent);
+}
+
+/* ---- toc ---- */
+.toc {
+  background: var(--c-bg-alt);
+}
+.chapters {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+}
+.chapters li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--c-border);
+}
+.chapters li:last-child { border-bottom: none; }
+.ch-num {
+  font-weight: 800;
+  color: var(--c-accent);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.ch-title {
+  font-weight: 700;
+  font-size: 16px;
+  display: block;
+}
+.ch-sub {
+  display: block;
+  color: var(--c-text-sub);
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+/* ---- differentiator ---- */
+.diff-list {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: grid;
+  gap: 16px;
+}
+.diff-list li {
+  padding: 18px 22px;
+  background: var(--c-bg-alt);
+  border-radius: var(--radius);
+  border-left: 3px solid var(--c-accent);
+}
+
+/* ---- pricing ---- */
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  background: var(--c-bg);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.price-table th,
+.price-table td {
+  padding: 14px 20px;
+  text-align: left;
+  border-bottom: 1px solid var(--c-border);
+}
+.price-table th {
+  background: var(--c-bg-alt);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--c-text-sub);
+}
+.price-table tbody tr:last-child td { border-bottom: none; }
+.price-table tr.current { background: var(--c-quote-bg); }
+.price-table tr.current strong {
+  color: var(--c-accent-dark);
+  font-size: 18px;
+}
+.note { color: var(--c-text-sub); font-size: 14px; }
+
+/* ---- cta section ---- */
+.cta-section {
+  text-align: center;
+  background: linear-gradient(180deg, var(--c-bg) 0%, var(--c-bg-alt) 100%);
+}
+.cta-section .alt {
+  margin-top: 18px;
+  color: var(--c-text-sub);
+}
+.cta-section code {
+  background: var(--c-bg);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  border: 1px solid var(--c-border);
+}
+
+/* ---- faq ---- */
+.faq-list {
+  margin: 24px 0 0;
+}
+.faq-list dt {
+  font-weight: 700;
+  margin-top: 20px;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+.faq-list dd {
+  margin-left: 0;
+  color: var(--c-text-sub);
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--c-border);
+}
+.faq-list dd:last-of-type { border-bottom: none; }
+
+/* ---- footer ---- */
+.site-footer {
+  border-top: 1px solid var(--c-border);
+  padding: 32px 0 48px;
+  text-align: center;
+  color: var(--c-text-sub);
+  font-size: 14px;
+  background: var(--c-bg-alt);
+}
+.site-footer p { margin: 4px 0; }
+.site-footer a { color: var(--c-accent); }
+.site-footer .legal { font-size: 12px; opacity: 0.7; margin-top: 16px; }
+
+/* ---- mobile ---- */
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  section { padding: 48px 0; }
+  .hero { padding: 64px 0 56px; }
+  .pain blockquote { font-size: 18px; padding: 16px 20px; }
+  .chapters li { padding: 14px 0; }
+  .ch-title { font-size: 15px; }
+  .price-table th, .price-table td { padding: 12px 14px; font-size: 14px; }
+}
